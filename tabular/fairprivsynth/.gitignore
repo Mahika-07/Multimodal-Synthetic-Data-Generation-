@@ -1,0 +1,60 @@
+# --- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- packaging / build
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+sdist/
+
+# --- virtual environments and local configuration
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.env
+.env.*
+
+# --- test, coverage and linter caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+
+# --- Jupyter and editors
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# --- logs
+*.log
+
+# --- data and research outputs (never commit real datasets, trained models or raw results)
+/data/
+/results/
+/outputs/
+/research/**/results/
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+synthetic.csv
+model_dir/
