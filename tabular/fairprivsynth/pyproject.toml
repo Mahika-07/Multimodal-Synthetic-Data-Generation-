@@ -1,0 +1,142 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fairprivsynth"
+dynamic = ["version"]
+description = "Fairness- and privacy-aware synthetic tabular data generation (FairVAE and factor Gaussian copula) with leakage-safe evaluation, cross-validation and reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "M Poshika Ponnamma Roy" },
+    { name = "Mahika Patney" },
+    { name = "M A Tara" },
+    { name = "Atreya Sanampudi" },
+    { name = "Sudeepa Roy Dey" },
+]
+keywords = [
+    "synthetic data",
+    "tabular data",
+    "fairness",
+    "privacy",
+    "variational autoencoder",
+    "gaussian copula",
+    "data generation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "numpy>=1.23,<3",
+    "pandas>=1.5,<4",
+    "scikit-learn>=1.2,<2",
+    "scipy>=1.9,<2",
+    "torch>=2.1,<3",
+    "joblib>=1.2",
+]
+
+[project.optional-dependencies]
+# Loaders for the original benchmark datasets (network access when called; nothing is downloaded at import time).
+datasets = ["ucimlrepo>=0.0.3"]
+# Optional figures (fairprivsynth.plotting).
+plots = ["matplotlib>=3.6", "networkx>=3.0"]
+# Optional SHAP explanations of the results (EvaluationConfig.explain / run_experiment(explain=True)).
+explain = ["shap>=0.45"]
+# Development: tests, linting/formatting, packaging checks.
+dev = [
+    "pytest>=7",
+    "matplotlib>=3.6",
+    "shap>=0.45",
+    "pytest-cov>=4",
+    "ruff>=0.6",
+    "build>=1.0",
+    "twine>=5",
+]
+
+[project.urls]
+Homepage = "https://github.com/tara05ma/FairPrivSynth"
+Documentation = "https://github.com/tara05ma/FairPrivSynth/tree/main/docs"
+
+[project.scripts]
+fairprivsynth = "fairprivsynth.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "fairprivsynth.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# --------------------------------------------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: slower end-to-end tests and research benchmarks (deselect with -m \"not slow\")",
+    "integration: needs a local copy of a real benchmark dataset; skipped when the file is absent",
+]
+filterwarnings = [
+    # third-party noise that says nothing about this library's behaviour
+    "ignore:Only one class is present in y_true:sklearn.exceptions.UndefinedMetricWarning",
+]
+
+[tool.coverage.run]
+source = ["fairprivsynth"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+# --------------------------------------------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["research/paper/*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes (unused imports/variables, undefined names)
+    "I",    # import ordering
+    "B",    # bugbear (likely bugs)
+    "UP",   # pyupgrade (modern syntax for the supported Python versions)
+    "SIM115",  # open() without a context manager
+    "RUF100",  # unused noqa
+]
+ignore = [
+    "E731",  # small named lambdas are used deliberately in a few metric helpers
+    "B023",  # false positives: loop variables used in immediately evaluated .map() lambdas
+    "B028",  # warnings.warn stacklevel: not used in this code base
+    "B905",  # zip(strict=...) would change behaviour on length mismatch; not adopted in a cleanup release
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Research scripts are kept as they were run for the paper; only syntax errors and undefined names are enforced.
+"research/**" = ["E", "W", "B", "UP", "I", "SIM115", "F841"]
+"tests/**" = ["B011", "B017"]
+
+[tool.ruff.lint.pycodestyle]
+# The formatter wraps code at 120 columns; a few long user-facing message strings may run slightly longer.
+max-line-length = 130
+
+[tool.ruff.lint.isort]
+known-first-party = ["fairprivsynth"]
+
+[tool.ruff.format]
+quote-style = "double"
