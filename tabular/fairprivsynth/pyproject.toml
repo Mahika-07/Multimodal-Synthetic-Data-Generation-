@@ -8,15 +8,6 @@ dynamic = ["version"]
 description = "Fairness- and privacy-aware synthetic tabular data generation (FairVAE and factor Gaussian copula) with leakage-safe evaluation, cross-validation and reporting"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
-license-files = ["LICENSE"]
-authors = [
-    { name = "M Poshika Ponnamma Roy" },
-    { name = "Mahika Patney" },
-    { name = "M A Tara" },
-    { name = "Atreya Sanampudi" },
-    { name = "Sudeepa Roy Dey" },
-]
 keywords = [
     "synthetic data",
     "tabular data",
@@ -68,8 +59,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/tara05ma/FairPrivSynth"
-Documentation = "https://github.com/tara05ma/FairPrivSynth/tree/main/docs"
+Homepage = "https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-"
+Documentation = "https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-/tree/main/docs"
 
 [project.scripts]
 fairprivsynth = "fairprivsynth.cli:main"
@@ -106,7 +97,6 @@ skip_covered = true
 line-length = 120
 target-version = "py310"
 src = ["src", "tests"]
-extend-exclude = ["research/paper/*.ipynb"]
 
 [tool.ruff.lint]
 select = [
@@ -127,8 +117,6 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-# Research scripts are kept as they were run for the paper; only syntax errors and undefined names are enforced.
-"research/**" = ["E", "W", "B", "UP", "I", "SIM115", "F841"]
 "tests/**" = ["B011", "B017"]
 
 [tool.ruff.lint.pycodestyle]

@@ -16,8 +16,7 @@ individual training records (privacy). Every evaluation reports what was measure
 [Features](#features) · [Architecture](#architecture) · [Installation](#installation) · [Quick start](#quick-start) ·
 [Supported data](#supported-data) · [Backends and mechanisms](#backends-and-mechanisms) ·
 [Configuration](#configuration) · [Evaluation](#evaluation) · [Command line](#command-line) ·
-[Examples and documentation](#examples-and-documentation) · [Limitations](#limitations) ·
-[License](#license)
+[Examples and documentation](#examples-and-documentation) · [Limitations](#limitations)
 
 ## Features
 
@@ -88,7 +87,7 @@ flowchart LR
 FairPrivSynth needs **Python 3.10–3.13** and PyTorch. It is not yet on PyPI; install it from GitHub:
 
 ```bash
-python -m pip install "git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 ```
 
 **PyTorch.** `pip` installs the default PyTorch build for your platform. For a smaller CPU-only install, or a
@@ -102,13 +101,13 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu    
 called), `plots` (figures) and `explain` (SHAP explanations of the results):
 
 ```bash
-python -m pip install "fairprivsynth[datasets,plots] @ git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "fairprivsynth[datasets,plots] @ git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 ```
 
 **Development install**:
 
 ```bash
-git clone https://github.com/tara05ma/FairPrivSynth.git && cd FairPrivSynth
+git clone https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git && cd FairPrivSynth
 python -m pip install -e ".[dev]"
 python -m pytest -q -m "not slow"
 ```
