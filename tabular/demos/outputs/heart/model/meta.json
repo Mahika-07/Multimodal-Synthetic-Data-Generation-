@@ -1,0 +1,128 @@
+{
+  "version": "0.6.0",
+  "spec": {
+    "name": "heart",
+    "label": "target",
+    "sensitive": "sex",
+    "categorical": [
+      "cp",
+      "restecg",
+      "slope",
+      "thal",
+      "fbs",
+      "exang"
+    ],
+    "numerical": [],
+    "ordinal": {},
+    "ordinal_columns": [],
+    "structural_missing_groups": {},
+    "min_group_count": 10,
+    "positive_label": "disease",
+    "domain_constraints": {},
+    "label_is_dummy": false,
+    "sensitive_is_dummy": false
+  },
+  "tier": "Small",
+  "mode": "both",
+  "bank_saved": true,
+  "bank_privatized": true,
+  "bank_noise_params": {
+    "target_sigma": 0.16,
+    "k": 20
+  },
+  "fit_info": {
+    "holdout": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "strategy": "joint",
+      "reason": "joint stratification",
+      "n_train": 242,
+      "n_test": 61,
+      "expected_n_test": 61
+    },
+    "n_input": 303,
+    "n_used": 303,
+    "n_train": 205,
+    "n_validation": 37,
+    "n_holdout": 61,
+    "validation_source": "internal split of the training rows",
+    "backend": "copula",
+    "copula_target": {
+      "model": "gradient boosting classifier",
+      "classes": 2
+    },
+    "label_repair_positive": "disease",
+    "last_label_repair": {
+      "method": "proxy",
+      "strength": 0.5,
+      "flipped_share": 0.21074380165289255,
+      "predicted_group_counts": {
+        "female": 56,
+        "male": 186
+      }
+    }
+  },
+  "exclusions": {
+    "n_rows_in": 303,
+    "n_rows_used": 303,
+    "rows_dropped": {},
+    "columns_dropped": {},
+    "constant_columns": [],
+    "notes": []
+  },
+  "history": {
+    "fairness_active": true,
+    "fairness_weights_last": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "fairness_terms_computed": 1573,
+    "backend": "copula",
+    "copula_dim": 14,
+    "latent_dim": 14,
+    "factor_variance_explained": 1.0,
+    "copula_correlation_shrinkage": 0.1353780834664334,
+    "best_epoch": 60,
+    "fairness_weights_at_best": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "early_stopping_start_epoch": 60,
+    "epochs_run": 121,
+    "early_stopped_at": 120,
+    "best_val_loss": 0.1739942878484726,
+    "seconds": 3.0677099227905273,
+    "fairness_activity": {
+      "status": "full",
+      "share": 1.0,
+      "best_epoch": 60,
+      "weights_at_best": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "full_weights": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "joblib": "1.6.0",
+    "cuda_available": false,
+    "torch_deterministic_algorithms": false,
+    "device": "cpu"
+  }
+}

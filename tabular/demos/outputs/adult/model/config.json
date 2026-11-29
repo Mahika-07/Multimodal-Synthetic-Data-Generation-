@@ -1,0 +1,107 @@
+{
+  "preprocessing": {
+    "mice_max_iter": 15,
+    "high_missing_threshold": 0.6,
+    "keep_high_missing_columns": false,
+    "restrict_to_complete_cases": false,
+    "integer_categorical_max_unique": null
+  },
+  "model": {
+    "backend": "copula",
+    "copula_factors": 24,
+    "copula_smooth_marginals": false,
+    "copula_target": "gradient_boosting",
+    "hidden_dim": 128,
+    "latent_dim": 32,
+    "dropout": 0.1,
+    "use_causal_scm": false,
+    "decoder_conditions_on_s": true
+  },
+  "training": {
+    "epochs": 150,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "w_recon": 1.0,
+    "w_clf": 3.0,
+    "w_consistency": 0.25,
+    "w_kl": 0.002,
+    "w_scm": 0.1,
+    "max_alpha": 2.0,
+    "patience": 30,
+    "mixed_precision": true,
+    "val_fraction": 0.15,
+    "auto_size": true,
+    "early_stopping_start_epoch": "auto"
+  },
+  "fairness": {
+    "enabled": true,
+    "w_adv": 1.0,
+    "w_mmd": 2.0,
+    "w_hsic": 1.0,
+    "strength": 1.0,
+    "warmup": null,
+    "legacy_mmd_bandwidth": false,
+    "ramp_epochs": 50
+  },
+  "privacy": {
+    "enabled": true,
+    "target_sigma": 0.16,
+    "k": null,
+    "group_calibration": "none",
+    "noise_shape": "adaptive",
+    "group_sigma_multipliers": null,
+    "calibration_grid": [
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      6.0,
+      8.0
+    ]
+  },
+  "generation": {
+    "sampler": "auto",
+    "noise_scale": 0.08,
+    "label_strategy": "auto",
+    "k_neighbors": 10,
+    "anchor_strategy": "proportional",
+    "sensitive_strategy": "marginal",
+    "enforce_domain": true,
+    "restore_missingness": false,
+    "marginal_calibration": false,
+    "label_repair": "proxy",
+    "label_repair_strength": 1.0
+  },
+  "evaluation": {
+    "classifiers": [
+      "random_forest"
+    ],
+    "primary_classifier": "random_forest",
+    "positive_label": null,
+    "privileged_group": null,
+    "min_group_size": null,
+    "n_synthetic": null,
+    "mia_max_samples": 2000,
+    "n_bootstrap": 200,
+    "n_estimators": 100,
+    "utility_includes_sensitive": false,
+    "ci_level": 0.95,
+    "include_reference": true,
+    "include_legacy_metrics": false,
+    "thresholds": null,
+    "random_state": null,
+    "test_size": 0.2,
+    "n_splits": 5,
+    "stratify": "auto",
+    "min_valid_fold_fraction": 1.0,
+    "explain": false,
+    "explain_max_rows": 500
+  },
+  "seed": 42,
+  "device": "auto",
+  "mode": "both"
+}

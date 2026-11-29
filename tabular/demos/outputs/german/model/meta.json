@@ -1,0 +1,121 @@
+{
+  "version": "0.6.0",
+  "spec": {
+    "name": "german",
+    "label": "credit",
+    "sensitive": "sex",
+    "categorical": [],
+    "numerical": [],
+    "ordinal": {},
+    "ordinal_columns": [],
+    "structural_missing_groups": {},
+    "min_group_count": 20,
+    "positive_label": "good",
+    "domain_constraints": {},
+    "label_is_dummy": false,
+    "sensitive_is_dummy": false
+  },
+  "tier": "Medium",
+  "mode": "both",
+  "bank_saved": true,
+  "bank_privatized": true,
+  "bank_noise_params": {
+    "target_sigma": 0.16,
+    "k": 15
+  },
+  "fit_info": {
+    "holdout": {
+      "test_size": 0.2,
+      "random_state": 123,
+      "strategy": "joint",
+      "reason": "joint stratification",
+      "n_train": 800,
+      "n_test": 200,
+      "expected_n_test": 200
+    },
+    "n_input": 1000,
+    "n_used": 1000,
+    "n_train": 680,
+    "n_validation": 120,
+    "n_holdout": 200,
+    "validation_source": "internal split of the training rows",
+    "backend": "copula",
+    "copula_target": {
+      "model": "gradient boosting classifier",
+      "classes": 2
+    },
+    "label_repair_positive": "good",
+    "last_label_repair": {
+      "method": "proxy",
+      "strength": 1.0,
+      "flipped_share": 0.3,
+      "predicted_group_counts": {
+        "female": 307,
+        "male": 693
+      }
+    }
+  },
+  "exclusions": {
+    "n_rows_in": 1000,
+    "n_rows_used": 1000,
+    "rows_dropped": {},
+    "columns_dropped": {},
+    "constant_columns": [],
+    "notes": []
+  },
+  "history": {
+    "fairness_active": true,
+    "fairness_weights_last": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "fairness_terms_computed": 1221,
+    "backend": "copula",
+    "copula_dim": 21,
+    "latent_dim": 21,
+    "factor_variance_explained": 1.0,
+    "copula_correlation_shrinkage": 0.14185552932207388,
+    "best_epoch": 65,
+    "fairness_weights_at_best": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "early_stopping_start_epoch": 60,
+    "epochs_run": 111,
+    "early_stopped_at": 110,
+    "best_val_loss": 0.03183614835143089,
+    "seconds": 2.9013991355895996,
+    "fairness_activity": {
+      "status": "full",
+      "share": 1.0,
+      "best_epoch": 65,
+      "weights_at_best": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "full_weights": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "joblib": "1.6.0",
+    "cuda_available": false,
+    "torch_deterministic_algorithms": false,
+    "device": "cpu"
+  }
+}

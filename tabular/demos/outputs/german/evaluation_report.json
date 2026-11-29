@@ -1,0 +1,2287 @@
+{
+  "meta": {
+    "mode": "both",
+    "dataset": "german",
+    "seed": 123,
+    "n_train": 680,
+    "n_holdout": 200,
+    "n_test": 200,
+    "n_synthetic": 1000,
+    "target_type": "classification",
+    "label": "credit",
+    "sensitive": "sex",
+    "positive_label": "good",
+    "min_group_size": 20,
+    "privacy_mechanism": "adaptive_latent_noise",
+    "fairness_enabled": true,
+    "classifiers": [
+      "random_forest"
+    ],
+    "primary_classifier": "random_forest",
+    "utility_includes_sensitive": false,
+    "tier": "Medium",
+    "bank_privatized": true,
+    "training_history": {
+      "fairness_active": true,
+      "fairness_weights_last": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "fairness_terms_computed": 1221,
+      "backend": "copula",
+      "copula_dim": 21,
+      "latent_dim": 21,
+      "factor_variance_explained": 1.0,
+      "copula_correlation_shrinkage": 0.14185552932207388,
+      "best_epoch": 65,
+      "fairness_weights_at_best": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "early_stopping_start_epoch": 60,
+      "epochs_run": 111,
+      "early_stopped_at": 110,
+      "best_val_loss": 0.03183614835143089,
+      "seconds": 2.9013991355895996,
+      "fairness_activity": {
+        "status": "full",
+        "share": 1.0,
+        "best_epoch": 65,
+        "weights_at_best": {
+          "adv": 1.0,
+          "mmd": 2.0,
+          "hsic": 1.0
+        },
+        "full_weights": {
+          "adv": 1.0,
+          "mmd": 2.0,
+          "hsic": 1.0
+        }
+      }
+    },
+    "holdout_rows_also_in_train_fraction": 0.0
+  },
+  "protocol": {
+    "name": "fit_holdout",
+    "description": "rows reserved by fit(holdout_size=...) and never used for fitting",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 123,
+      "strategy": "joint",
+      "reason": "joint stratification",
+      "n_train": 800,
+      "n_test": 200,
+      "expected_n_test": 200
+    },
+    "synthetic_source": "supplied by the caller",
+    "samples": {
+      "train": "real rows the generator was fit on (privacy members, TRTR training data)",
+      "holdout": "real rows never seen by the generator (fidelity reference, TSTR/TRTR test set, MIA non-members)",
+      "synthetic": "rows sampled from the fitted generator"
+    }
+  },
+  "dataset": {
+    "schema": {
+      "checking_status": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "4 categories"
+      },
+      "duration": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [4, 72]"
+      },
+      "credit_history": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "5 categories"
+      },
+      "purpose": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "10 categories"
+      },
+      "credit_amount": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [250, 15945]"
+      },
+      "savings": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "5 categories"
+      },
+      "employment": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "5 categories"
+      },
+      "installment_rate": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [1, 4]"
+      },
+      "personal_status_sex": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "4 categories"
+      },
+      "other_debtors": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "3 categories"
+      },
+      "residence_since": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [1, 4]"
+      },
+      "property": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "4 categories"
+      },
+      "age": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [19, 75]"
+      },
+      "other_installment_plans": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "3 categories"
+      },
+      "housing": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "3 categories"
+      },
+      "existing_credits": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [1, 4]"
+      },
+      "job": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "4 categories"
+      },
+      "num_dependents": {
+        "role": "feature",
+        "kind": "continuous",
+        "missing_frac": 0.0,
+        "dtype": "int64",
+        "note": "integer-valued, range [1, 2]"
+      },
+      "telephone": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "2 categories"
+      },
+      "foreign_worker": {
+        "role": "feature",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "dtype": "str",
+        "note": "2 categories"
+      },
+      "credit": {
+        "role": "label",
+        "kind": "target (classification)",
+        "missing_frac": 0.0
+      },
+      "sex": {
+        "role": "sensitive",
+        "kind": "categorical",
+        "missing_frac": 0.0,
+        "note": "groups ['female', 'male']"
+      }
+    },
+    "exclusions": {
+      "n_rows_in": 1000,
+      "n_rows_used": 1000,
+      "rows_dropped": {},
+      "columns_dropped": {},
+      "constant_columns": [],
+      "notes": []
+    },
+    "profile_summary": {
+      "n_rows": 680,
+      "n_cols": 22,
+      "target_type": "classification",
+      "dropped_high_missing_columns": [],
+      "columns_with_indicator": []
+    },
+    "profile_diagnostics": {
+      "size": {
+        "n_rows": 680,
+        "n_cols": 22,
+        "tier": "Medium"
+      },
+      "missing": {
+        "overall_frac": 0.0,
+        "columns": {},
+        "rows_with_any_missing_frac": 0.0,
+        "block_missing_groups": [],
+        "dropped_columns": []
+      },
+      "columns": {
+        "n_continuous": 7,
+        "n_categorical": 13,
+        "n_ordinal": 0,
+        "types": {
+          "checking_status": "categorical",
+          "duration": "continuous",
+          "credit_history": "categorical",
+          "purpose": "categorical",
+          "credit_amount": "continuous",
+          "savings": "categorical",
+          "employment": "categorical",
+          "installment_rate": "continuous",
+          "personal_status_sex": "categorical",
+          "other_debtors": "categorical",
+          "residence_since": "continuous",
+          "property": "categorical",
+          "age": "continuous",
+          "other_installment_plans": "categorical",
+          "housing": "categorical",
+          "existing_credits": "continuous",
+          "job": "categorical",
+          "num_dependents": "continuous",
+          "telephone": "categorical",
+          "foreign_worker": "categorical"
+        },
+        "high_cardinality": []
+      },
+      "target": {
+        "type": "classification",
+        "n_classes": 2,
+        "class_counts": {
+          "good": 476,
+          "bad": 204
+        },
+        "imbalance_ratio": 2.3333333333333335,
+        "minority_share": 0.3
+      },
+      "sensitive": {
+        "column": "sex",
+        "group_counts": {
+          "male": 465,
+          "female": 215
+        },
+        "group_shares": {
+          "male": 0.6838,
+          "female": 0.3162
+        },
+        "min_group_count": 215,
+        "imbalance_ratio": 2.1627906976744184,
+        "groups_below_min_group_count": [],
+        "intersectional_cell_counts": {
+          "good|male": 340,
+          "good|female": 136,
+          "bad|male": 125,
+          "bad|female": 79
+        },
+        "min_intersectional_cell": 79,
+        "positive_label": "good",
+        "base_rates": {
+          "female": 0.6326,
+          "male": 0.7312
+        },
+        "base_rate_gap": 0.09862465616404104
+      },
+      "rare_categories": {
+        "threshold_freq": 0.01,
+        "columns": {}
+      },
+      "correlations": {
+        "max_abs_numeric": 0.6162652076306964,
+        "high_pairs": [],
+        "sensitive_proxies": [
+          [
+            "personal_status_sex",
+            0.999
+          ]
+        ]
+      },
+      "outliers": {
+        "credit_amount": {
+          "frac_iqr3": 0.022058823529411766,
+          "frac_z4": 0.007352941176470588,
+          "skew": 1.8732181651484545
+        },
+        "existing_credits": {
+          "frac_iqr3": 0.0,
+          "frac_z4": 0.007352941176470588,
+          "skew": 1.2834339255174259
+        }
+      },
+      "duplicates": {
+        "frac_duplicate_rows": 0.0
+      }
+    }
+  },
+  "configuration": {
+    "spec": {
+      "name": "german",
+      "label": "credit",
+      "sensitive": "sex",
+      "categorical": [],
+      "numerical": [],
+      "ordinal": {},
+      "ordinal_columns": [],
+      "structural_missing_groups": {},
+      "min_group_count": 20,
+      "positive_label": "good",
+      "domain_constraints": {},
+      "label_is_dummy": false,
+      "sensitive_is_dummy": false
+    },
+    "user": {
+      "preprocessing": {
+        "mice_max_iter": 15,
+        "high_missing_threshold": 0.6,
+        "keep_high_missing_columns": false,
+        "restrict_to_complete_cases": false,
+        "integer_categorical_max_unique": null
+      },
+      "model": {
+        "backend": "copula",
+        "copula_factors": 24,
+        "copula_smooth_marginals": false,
+        "copula_target": "gradient_boosting",
+        "hidden_dim": 128,
+        "latent_dim": 32,
+        "dropout": 0.1,
+        "use_causal_scm": false,
+        "decoder_conditions_on_s": true
+      },
+      "training": {
+        "epochs": 150,
+        "batch_size": 128,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "w_recon": 1.0,
+        "w_clf": 3.0,
+        "w_consistency": 0.25,
+        "w_kl": 0.002,
+        "w_scm": 0.1,
+        "max_alpha": 2.0,
+        "patience": 30,
+        "mixed_precision": true,
+        "val_fraction": 0.15,
+        "auto_size": true,
+        "early_stopping_start_epoch": "auto"
+      },
+      "fairness": {
+        "enabled": true,
+        "w_adv": 1.0,
+        "w_mmd": 2.0,
+        "w_hsic": 1.0,
+        "strength": 1.0,
+        "warmup": null,
+        "legacy_mmd_bandwidth": false,
+        "ramp_epochs": 50
+      },
+      "privacy": {
+        "enabled": true,
+        "target_sigma": 0.16,
+        "k": null,
+        "group_calibration": "none",
+        "noise_shape": "adaptive",
+        "group_sigma_multipliers": null,
+        "calibration_grid": [
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          4.0,
+          6.0,
+          8.0
+        ]
+      },
+      "generation": {
+        "sampler": "auto",
+        "noise_scale": 0.08,
+        "label_strategy": "auto",
+        "k_neighbors": 10,
+        "anchor_strategy": "proportional",
+        "sensitive_strategy": "marginal",
+        "enforce_domain": true,
+        "restore_missingness": false,
+        "marginal_calibration": false,
+        "label_repair": "proxy",
+        "label_repair_strength": 1.0
+      },
+      "evaluation": {
+        "classifiers": [
+          "random_forest"
+        ],
+        "primary_classifier": "random_forest",
+        "positive_label": null,
+        "privileged_group": null,
+        "min_group_size": null,
+        "n_synthetic": null,
+        "mia_max_samples": 2000,
+        "n_bootstrap": 200,
+        "n_estimators": 100,
+        "utility_includes_sensitive": false,
+        "ci_level": 0.95,
+        "include_reference": true,
+        "include_legacy_metrics": false,
+        "thresholds": null,
+        "random_state": null,
+        "test_size": 0.2,
+        "n_splits": 5,
+        "stratify": "auto",
+        "min_valid_fold_fraction": 1.0,
+        "explain": false,
+        "explain_max_rows": 500
+      },
+      "seed": 123,
+      "device": "auto",
+      "mode": "both"
+    },
+    "effective": {
+      "preprocessing": {
+        "mice_max_iter": 15,
+        "high_missing_threshold": 0.6,
+        "keep_high_missing_columns": false,
+        "restrict_to_complete_cases": false,
+        "integer_categorical_max_unique": null
+      },
+      "model": {
+        "backend": "copula",
+        "copula_factors": 24,
+        "copula_smooth_marginals": false,
+        "copula_target": "gradient_boosting",
+        "hidden_dim": 96,
+        "latent_dim": 24,
+        "dropout": 0.1,
+        "use_causal_scm": false,
+        "decoder_conditions_on_s": true
+      },
+      "training": {
+        "epochs": 220,
+        "batch_size": 64,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "w_recon": 1.0,
+        "w_clf": 3.0,
+        "w_consistency": 0.25,
+        "w_kl": 0.002,
+        "w_scm": 0.1,
+        "max_alpha": 2.0,
+        "patience": 45,
+        "mixed_precision": true,
+        "val_fraction": 0.15,
+        "auto_size": true,
+        "early_stopping_start_epoch": "auto"
+      },
+      "fairness": {
+        "enabled": true,
+        "w_adv": 1.0,
+        "w_mmd": 2.0,
+        "w_hsic": 1.0,
+        "strength": 1.0,
+        "warmup": null,
+        "legacy_mmd_bandwidth": false,
+        "ramp_epochs": 50
+      },
+      "privacy": {
+        "enabled": true,
+        "target_sigma": 0.16,
+        "k": null,
+        "group_calibration": "none",
+        "noise_shape": "adaptive",
+        "group_sigma_multipliers": null,
+        "calibration_grid": [
+          1.0,
+          1.25,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          4.0,
+          6.0,
+          8.0
+        ]
+      },
+      "generation": {
+        "sampler": "auto",
+        "noise_scale": 0.08,
+        "label_strategy": "auto",
+        "k_neighbors": 10,
+        "anchor_strategy": "proportional",
+        "sensitive_strategy": "marginal",
+        "enforce_domain": true,
+        "restore_missingness": false,
+        "marginal_calibration": false,
+        "label_repair": "proxy",
+        "label_repair_strength": 1.0
+      },
+      "evaluation": {
+        "classifiers": [
+          "random_forest"
+        ],
+        "primary_classifier": "random_forest",
+        "positive_label": null,
+        "privileged_group": null,
+        "min_group_size": null,
+        "n_synthetic": null,
+        "mia_max_samples": 2000,
+        "n_bootstrap": 200,
+        "n_estimators": 100,
+        "utility_includes_sensitive": false,
+        "ci_level": 0.95,
+        "include_reference": true,
+        "include_legacy_metrics": false,
+        "thresholds": null,
+        "random_state": null,
+        "test_size": 0.2,
+        "n_splits": 5,
+        "stratify": "auto",
+        "min_valid_fold_fraction": 1.0,
+        "explain": false,
+        "explain_max_rows": 500
+      },
+      "seed": 123,
+      "device": "auto",
+      "mode": "both"
+    },
+    "evaluation": {
+      "classifiers": [
+        "random_forest"
+      ],
+      "primary_classifier": "random_forest",
+      "positive_label": null,
+      "privileged_group": null,
+      "min_group_size": null,
+      "n_synthetic": null,
+      "mia_max_samples": 2000,
+      "n_bootstrap": 200,
+      "n_estimators": 100,
+      "utility_includes_sensitive": false,
+      "ci_level": 0.95,
+      "include_reference": true,
+      "include_legacy_metrics": false,
+      "thresholds": {
+        "max_mean_ks": 0.1,
+        "max_tstr_drop": 0.1,
+        "max_demographic_parity_diff": 0.15,
+        "max_mia_auc": 0.6
+      },
+      "random_state": null,
+      "test_size": 0.2,
+      "n_splits": 5,
+      "stratify": "auto",
+      "min_valid_fold_fraction": 1.0,
+      "explain": false,
+      "explain_max_rows": 500
+    },
+    "resolved_generation": {
+      "sampler": "interpolation",
+      "label_strategy": "hybrid"
+    },
+    "training_history": {
+      "fairness_active": true,
+      "fairness_weights_last": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "fairness_terms_computed": 1221,
+      "backend": "copula",
+      "copula_dim": 21,
+      "latent_dim": 21,
+      "factor_variance_explained": 1.0,
+      "copula_correlation_shrinkage": 0.14185552932207388,
+      "best_epoch": 65,
+      "fairness_weights_at_best": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "early_stopping_start_epoch": 60,
+      "epochs_run": 111,
+      "early_stopped_at": 110,
+      "best_val_loss": 0.03183614835143089,
+      "seconds": 2.9013991355895996,
+      "fairness_activity": {
+        "status": "full",
+        "share": 1.0,
+        "best_epoch": 65,
+        "weights_at_best": {
+          "adv": 1.0,
+          "mmd": 2.0,
+          "hsic": 1.0
+        },
+        "full_weights": {
+          "adv": 1.0,
+          "mmd": 2.0,
+          "hsic": 1.0
+        }
+      }
+    }
+  },
+  "reproducibility": {
+    "package_version": "0.6.0",
+    "seed": 123,
+    "evaluation_seed": 123,
+    "fit_info": {
+      "holdout": {
+        "test_size": 0.2,
+        "random_state": 123,
+        "strategy": "joint",
+        "reason": "joint stratification",
+        "n_train": 800,
+        "n_test": 200,
+        "expected_n_test": 200
+      },
+      "n_input": 1000,
+      "n_used": 1000,
+      "n_train": 680,
+      "n_validation": 120,
+      "n_holdout": 200,
+      "validation_source": "internal split of the training rows",
+      "backend": "copula",
+      "copula_target": {
+        "model": "gradient boosting classifier",
+        "classes": 2
+      },
+      "label_repair_positive": "good",
+      "last_label_repair": {
+        "method": "proxy",
+        "strength": 1.0,
+        "flipped_share": 0.3,
+        "predicted_group_counts": {
+          "female": 307,
+          "male": 693
+        }
+      }
+    },
+    "environment": {
+      "python": "3.13.3",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "cpu_count": 8,
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "sklearn": "1.9.1",
+      "scipy": "1.18.1",
+      "torch": "2.15.0",
+      "joblib": "1.6.0",
+      "cuda_available": false,
+      "torch_deterministic_algorithms": false,
+      "device": "cpu"
+    },
+    "determinism": "CPU runs with the same seed, data and versions are reproducible; CUDA runs are seeded but not guaranteed bit-identical"
+  },
+  "fidelity": {
+    "ks_statistics": {
+      "duration": 0.09100000000000003,
+      "credit_amount": 0.09700000000000003,
+      "installment_rate": 0.14400000000000002,
+      "residence_since": 0.02300000000000002,
+      "age": 0.09099999999999997,
+      "existing_credits": 0.03500000000000003,
+      "num_dependents": 0.030999999999999917
+    },
+    "wasserstein": {
+      "duration": 1.2429999999999997,
+      "credit_amount": 240.91199999999992,
+      "installment_rate": 0.281,
+      "residence_since": 0.04200000000000004,
+      "age": 1.662,
+      "existing_credits": 0.07200000000000006,
+      "num_dependents": 0.031000000000000028
+    },
+    "categorical": {
+      "checking_status": {
+        "tvd": 0.022000000000000016,
+        "js_distance": 0.030445277342627263
+      },
+      "credit_history": {
+        "tvd": 0.04600000000000001,
+        "js_distance": 0.05472145348120007
+      },
+      "purpose": {
+        "tvd": 0.124,
+        "js_distance": 0.1604833023484845
+      },
+      "savings": {
+        "tvd": 0.053999999999999965,
+        "js_distance": 0.049432811506581985
+      },
+      "employment": {
+        "tvd": 0.081,
+        "js_distance": 0.0733842418929894
+      },
+      "personal_status_sex": {
+        "tvd": 0.0040000000000000036,
+        "js_distance": 0.003552802883852076
+      },
+      "other_debtors": {
+        "tvd": 0.07900000000000003,
+        "js_distance": 0.14136990769879532
+      },
+      "property": {
+        "tvd": 0.074,
+        "js_distance": 0.07464797867402384
+      },
+      "other_installment_plans": {
+        "tvd": 0.06499999999999997,
+        "js_distance": 0.1065638868455679
+      },
+      "housing": {
+        "tvd": 0.06299999999999996,
+        "js_distance": 0.05908826811022867
+      },
+      "job": {
+        "tvd": 0.063,
+        "js_distance": 0.0894015750052965
+      },
+      "telephone": {
+        "tvd": 0.02899999999999997,
+        "js_distance": 0.024873696147944133
+      },
+      "foreign_worker": {
+        "tvd": 0.02500000000000001,
+        "js_distance": 0.05019326600273841
+      },
+      "sex": {
+        "tvd": 0.01799999999999996,
+        "js_distance": 0.01640089405887564
+      },
+      "credit": {
+        "tvd": 0.016000000000000014,
+        "js_distance": 0.014944272957847357
+      }
+    },
+    "compared": {
+      "sample_a": "real (n=200)",
+      "sample_b": "synthetic (n=1000)"
+    },
+    "mean_ks": 0.07314285714285715,
+    "max_ks": 0.14400000000000002,
+    "mean_tvd": 0.05086666666666666,
+    "mean_js_distance": 0.06330024233047021,
+    "correlation_difference": 0.08970138800746963,
+    "max_correlation_difference": 0.2566998424353144,
+    "correlation_difference_legacy": 0.07688690400640252,
+    "cramers_v_difference": 0.07715598669734285,
+    "missingness_pattern_tvd": 0.0,
+    "column_missing_rate_difference": {},
+    "n_numeric_columns": 7,
+    "n_categorical_columns": 15,
+    "synthetic_duplicate_rate": 0.0,
+    "vs_train": {
+      "mean_ks": 0.03493277310924371,
+      "max_ks": 0.06582352941176473,
+      "mean_tvd": 0.03529411764705883,
+      "correlation_difference": 0.054986645244119066,
+      "cramers_v_difference": 0.06288894158631406,
+      "missingness_pattern_tvd": 0.0
+    },
+    "subgroups": {
+      "male": {
+        "n_real": 138,
+        "n_synth": 672,
+        "mean_ks": 0.07306455190771961
+      },
+      "female": {
+        "n_real": 62,
+        "n_synth": 328,
+        "mean_ks": 0.116949533550635
+      }
+    },
+    "sensitive_consistency": {
+      "synthetic": 0.741,
+      "real_holdout": 1.0,
+      "model": "random forest trained on real training rows (features + label -> sensitive)"
+    }
+  },
+  "utility": {
+    "target_type": "classification",
+    "metric": "accuracy",
+    "classifiers": {
+      "random_forest": {
+        "tstr": {
+          "accuracy": 0.72,
+          "f1_macro": 0.5780590717299579,
+          "roc_auc": 0.7563095238095238,
+          "predicted_class_coverage": 1.0,
+          "predicted_distribution": {
+            "bad": 0.12,
+            "good": 0.88
+          }
+        },
+        "trtr": {
+          "accuracy": 0.755,
+          "f1_macro": 0.6617773943054357,
+          "roc_auc": 0.7808333333333334,
+          "predicted_class_coverage": 1.0,
+          "predicted_distribution": {
+            "bad": 0.175,
+            "good": 0.825
+          }
+        },
+        "trts": {
+          "accuracy": 0.73,
+          "f1_macro": 0.604049836927192,
+          "roc_auc": 0.7061334487371154,
+          "predicted_class_coverage": 1.0,
+          "predicted_distribution": {
+            "bad": 0.152,
+            "good": 0.848
+          }
+        }
+      }
+    },
+    "protocol": {
+      "tstr": "classifier/regressor trained on SYNTHETIC rows, scored on held-out real rows",
+      "trtr": "same model class and settings trained on REAL training rows, scored on the same held-out real rows",
+      "trts": "trained on the held-out real rows, scored on synthetic rows (realism check)",
+      "features": "encoded with the training-fit preprocessor (no test statistic is used)",
+      "sensitive_attribute_as_feature": false,
+      "n_train_real": 680,
+      "n_train_synthetic": 1000,
+      "n_test_real": 200
+    },
+    "class_distribution": {
+      "real_test": {
+        "bad": 0.3,
+        "good": 0.7
+      },
+      "synthetic": {
+        "bad": 0.284,
+        "good": 0.716
+      },
+      "real_train": {
+        "bad": 0.3,
+        "good": 0.7
+      }
+    },
+    "primary": {
+      "classifier": "random_forest",
+      "tstr_score": 0.72,
+      "trtr_score": 0.755,
+      "tstr_mae": null,
+      "trtr_mae": null
+    },
+    "across_classifiers": {
+      "metric": "accuracy",
+      "mean": 0.72,
+      "std": 0.0,
+      "min": 0.72,
+      "max": 0.72,
+      "n": 1
+    }
+  },
+  "fairness": {
+    "positive_label": "good",
+    "synthetic_data_level": {
+      "group_sizes": {
+        "male": 672,
+        "female": 328
+      },
+      "positive_rate_by_group": {
+        "male": 0.7127976190476191,
+        "female": 0.7225609756097561
+      },
+      "demographic_parity_diff": 0.009763356562137004
+    },
+    "real_test_data_level": {
+      "group_sizes": {
+        "male": 138,
+        "female": 62
+      },
+      "positive_rate_by_group": {
+        "male": 0.7246376811594203,
+        "female": 0.6451612903225806
+      },
+      "demographic_parity_diff": 0.07947639083683966
+    },
+    "notes": [
+      "gaps are max-min across groups with >= min_group_count rows",
+      "measurements on one split/seed -- see robustness for variability",
+      "a smaller synthetic gap is not by itself an improvement: read it together with the utility (TSTR vs TRTR) and fidelity sections"
+    ],
+    "classifier_level": {
+      "random_forest": {
+        "tstr": {
+          "per_group": {
+            "female": {
+              "n": 62,
+              "n_positive": 40,
+              "selection_rate": 0.8870967741935484,
+              "tpr": 0.95,
+              "fpr": 0.7727272727272727,
+              "accuracy": 0.6935483870967742
+            },
+            "male": {
+              "n": 138,
+              "n_positive": 100,
+              "selection_rate": 0.8768115942028986,
+              "tpr": 0.92,
+              "fpr": 0.7631578947368421,
+              "accuracy": 0.7318840579710145
+            }
+          },
+          "excluded_groups": [],
+          "eligible_groups": [
+            "female",
+            "male"
+          ],
+          "min_group_count": 20,
+          "group_sizes": {
+            "female": 62,
+            "male": 138
+          },
+          "demographic_parity_diff": 0.010285179990649818,
+          "equal_opportunity_diff": 0.029999999999999916,
+          "equalized_odds_diff": 0.029999999999999916,
+          "disparate_impact_ratio": 0.9884057971014493,
+          "metric_status": {
+            "demographic_parity_diff": {
+              "status": "available",
+              "reason": null
+            },
+            "disparate_impact_ratio": {
+              "status": "available",
+              "reason": null
+            },
+            "equal_opportunity_diff": {
+              "status": "available",
+              "reason": null
+            },
+            "equalized_odds_diff": {
+              "status": "available",
+              "reason": null
+            }
+          },
+          "equalized_odds_ratio": 0.9684210526315791
+        },
+        "trtr_reference": {
+          "per_group": {
+            "female": {
+              "n": 62,
+              "n_positive": 40,
+              "selection_rate": 0.7580645161290323,
+              "tpr": 0.875,
+              "fpr": 0.5454545454545454,
+              "accuracy": 0.7258064516129032
+            },
+            "male": {
+              "n": 138,
+              "n_positive": 100,
+              "selection_rate": 0.855072463768116,
+              "tpr": 0.93,
+              "fpr": 0.6578947368421053,
+              "accuracy": 0.7681159420289855
+            }
+          },
+          "excluded_groups": [],
+          "eligible_groups": [
+            "female",
+            "male"
+          ],
+          "min_group_count": 20,
+          "group_sizes": {
+            "female": 62,
+            "male": 138
+          },
+          "demographic_parity_diff": 0.09700794763908371,
+          "equal_opportunity_diff": 0.05500000000000005,
+          "equalized_odds_diff": 0.1124401913875599,
+          "disparate_impact_ratio": 0.8865500273373428,
+          "metric_status": {
+            "demographic_parity_diff": {
+              "status": "available",
+              "reason": null
+            },
+            "disparate_impact_ratio": {
+              "status": "available",
+              "reason": null
+            },
+            "equal_opportunity_diff": {
+              "status": "available",
+              "reason": null
+            },
+            "equalized_odds_diff": {
+              "status": "available",
+              "reason": null
+            }
+          },
+          "equalized_odds_ratio": 0.829090909090909
+        }
+      }
+    },
+    "headline": {
+      "demographic_parity_diff": 0.010285179990649818,
+      "equal_opportunity_diff": 0.029999999999999916,
+      "equalized_odds_diff": 0.029999999999999916,
+      "disparate_impact_ratio": 0.9884057971014493,
+      "equalized_odds_ratio": 0.9684210526315791
+    },
+    "subgroups": {
+      "female": {
+        "n": 62,
+        "n_positive": 40,
+        "selection_rate": 0.8870967741935484,
+        "tpr": 0.95,
+        "fpr": 0.7727272727272727,
+        "accuracy": 0.6935483870967742
+      },
+      "male": {
+        "n": 138,
+        "n_positive": 100,
+        "selection_rate": 0.8768115942028986,
+        "tpr": 0.92,
+        "fpr": 0.7631578947368421,
+        "accuracy": 0.7318840579710145
+      }
+    },
+    "comparison": {
+      "demographic_parity_diff": {
+        "original": 0.09700794763908371,
+        "synthetic": 0.010285179990649818,
+        "difference": -0.0867227676484339,
+        "change": "decreased",
+        "status": "available",
+        "statement": "demographic_parity_diff: synthetic gap 0.010 vs original 0.097 -> decreased"
+      },
+      "equal_opportunity_diff": {
+        "original": 0.05500000000000005,
+        "synthetic": 0.029999999999999916,
+        "difference": -0.025000000000000133,
+        "change": "decreased",
+        "status": "available",
+        "statement": "equal_opportunity_diff: synthetic gap 0.030 vs original 0.055 -> decreased"
+      },
+      "equalized_odds_diff": {
+        "original": 0.1124401913875599,
+        "synthetic": 0.029999999999999916,
+        "difference": -0.08244019138755998,
+        "change": "decreased",
+        "status": "available",
+        "statement": "equalized_odds_diff: synthetic gap 0.030 vs original 0.112 -> decreased"
+      }
+    },
+    "metric_status": {
+      "demographic_parity_diff": {
+        "status": "available",
+        "reason": null
+      },
+      "disparate_impact_ratio": {
+        "status": "available",
+        "reason": null
+      },
+      "equal_opportunity_diff": {
+        "status": "available",
+        "reason": null
+      },
+      "equalized_odds_diff": {
+        "status": "available",
+        "reason": null
+      }
+    },
+    "signed": {
+      "reference_group": "male",
+      "reference_chosen_by": "group with the highest real positive rate (set EvaluationConfig.privileged_group to fix it)",
+      "tstr": {
+        "reference_group": "male",
+        "by_group": {
+          "female": {
+            "statistical_parity_diff": 0.010285179990649818,
+            "equal_opportunity_diff": 0.029999999999999916,
+            "average_odds_diff": 0.01978468899521524,
+            "disparate_impact": 1.0117302052785924
+          }
+        },
+        "worst_statistical_parity_diff": 0.010285179990649818,
+        "worst_equal_opportunity_diff": 0.029999999999999916,
+        "worst_average_odds_diff": 0.01978468899521524,
+        "worst_disparate_impact": 1.0117302052785924
+      },
+      "trtr_reference": {
+        "reference_group": "male",
+        "by_group": {
+          "female": {
+            "statistical_parity_diff": -0.09700794763908371,
+            "equal_opportunity_diff": -0.05500000000000005,
+            "average_odds_diff": -0.08372009569377997,
+            "disparate_impact": 0.8865500273373428
+          }
+        },
+        "worst_statistical_parity_diff": -0.09700794763908371,
+        "worst_equal_opportunity_diff": -0.05500000000000005,
+        "worst_average_odds_diff": -0.08372009569377997,
+        "worst_disparate_impact": 0.8865500273373428
+      },
+      "convention": "group minus reference (AIF360); 0 = parity; negative = group disadvantaged when the positive label is favourable"
+    },
+    "across_classifiers": {
+      "demographic_parity_diff": {
+        "mean": 0.010285179990649818,
+        "std": 0.0,
+        "min": 0.010285179990649818,
+        "max": 0.010285179990649818
+      },
+      "equal_opportunity_diff": {
+        "mean": 0.029999999999999916,
+        "std": 0.0,
+        "min": 0.029999999999999916,
+        "max": 0.029999999999999916
+      },
+      "equalized_odds_diff": {
+        "mean": 0.029999999999999916,
+        "std": 0.0,
+        "min": 0.029999999999999916,
+        "max": 0.029999999999999916
+      }
+    },
+    "label_parity": {
+      "synthetic": {
+        "positive_rate_by_group": {
+          "male": 0.7127976190476191,
+          "female": 0.7225609756097561
+        },
+        "reference_group": "male",
+        "spd_by_group": {
+          "female": 0.009763356562137004
+        },
+        "abs_gap": 0.009763356562137004
+      },
+      "real_holdout": {
+        "positive_rate_by_group": {
+          "male": 0.7246376811594203,
+          "female": 0.6451612903225806
+        },
+        "reference_group": "male",
+        "spd_by_group": {
+          "female": -0.07947639083683966
+        },
+        "abs_gap": 0.07947639083683966
+      }
+    },
+    "sensitive_predictability": {
+      "synthetic": {
+        "ber": 0.22586382113821135,
+        "chance_ber": 0.5,
+        "n": 1000,
+        "model": "random forest, stratified 3-fold CV within this table"
+      },
+      "real_holdout": {
+        "ber": 0.0,
+        "chance_ber": 0.5,
+        "n": 200,
+        "model": "random forest, stratified 3-fold CV within this table"
+      }
+    },
+    "latent_leakage_baseline": {
+      "probe_accuracy": 0.8235294117647058,
+      "majority_class_baseline": 0.6838235294117647,
+      "leakage_above_baseline": 0.13970588235294112
+    }
+  },
+  "privacy": {
+    "empirical": {
+      "note": "empirical diagnostics on this split/seed",
+      "threat_model": {
+        "adversary": "holds the released synthetic table (black box on the generator) and, for the membership attack, candidate real records",
+        "membership_inference": "score = -(distance of a candidate record to its closest synthetic record) in the encoded feature+label+sensitive space; members = real rows the generator was fit on, non-members = real rows it never saw (held-out fold); equal-size random subsamples; no attack training, so no leakage between attack fitting and evaluation. AUC 0.5 = chance; advantage = max(0, 2*AUC-1). Direction: lower advantage / AUC closer to 0.5 is better.",
+        "attribute_inference": "random-forest attacker trained ONLY on synthetic rows to predict the sensitive attribute; member_gap = accuracy on members - accuracy on non-members (individual-level leakage signal); advantage_over_baseline is plain statistical inference, not a breach by itself.",
+        "nearest_neighbour": "distance to closest training record: synthetic vs held-out real; exact matches counted on rounded values.",
+        "limits": [
+          "estimates are noisy on small data (see CIs)"
+        ]
+      },
+      "nn_disclosure": {
+        "median_synth_to_train": 3.166322112083435,
+        "p05_synth_to_train": 2.3547829747200013,
+        "median_train_to_train_loo": 2.907135009765625,
+        "frac_synth_within_1e-6_of_train": 0.0,
+        "privacy_ratio_legacy": 1.0881887649232533,
+        "exact_row_match_rate": 0.0,
+        "median_holdout_to_train": 2.881317973136902,
+        "dcr_ratio_vs_holdout": 1.0989145042663404,
+        "frac_synth_closer_than_holdout_p05": 0.026
+      },
+      "membership_inference": {
+        "attack": "distance-to-closest-synthetic-record",
+        "auc": 0.51415,
+        "auc_ci95": [
+          0.45985312500000003,
+          0.5696000000000001
+        ],
+        "advantage": 0.028299999999999992,
+        "balanced_accuracy_best_threshold": 0.53,
+        "tpr_at_fpr_0.1": 0.14,
+        "n_members": 200,
+        "n_nonmembers": 200,
+        "significant_above_chance": false,
+        "note": "empirical attack on this split/seed"
+      },
+      "membership_inference_by_group": {
+        "attack": "distance-to-closest-synthetic-record, AUC within each sensitive group",
+        "per_group": {
+          "female": {
+            "n_members": 215,
+            "n_nonmembers": 62,
+            "auc": 0.5198799699924982,
+            "auc_ci95": [
+              0.44390285071267815,
+              0.5890247561890473
+            ],
+            "advantage": 0.039759939984996384
+          },
+          "male": {
+            "n_members": 465,
+            "n_nonmembers": 138,
+            "auc": 0.5426834969611969,
+            "auc_ci95": [
+              0.4830793205547764,
+              0.592270141810815
+            ],
+            "advantage": 0.08536699392239377
+          }
+        },
+        "auc_gap": 0.022803526968698695,
+        "most_exposed_group": "male",
+        "min_count": 20,
+        "note": "per-group AUCs on small groups are noisy (see CIs); pool across folds for stable estimates"
+      },
+      "attribute_inference_sensitive": {
+        "target": "sensitive",
+        "acc_members": 0.8338235294117647,
+        "acc_nonmembers": 0.85,
+        "majority_baseline": 0.69,
+        "member_gap": -0.016176470588235237,
+        "member_gap_ci95": [
+          -0.06502941176470584,
+          0.045919117647058846
+        ],
+        "advantage_over_baseline": 0.16000000000000003,
+        "n_members": 680,
+        "n_nonmembers": 200,
+        "note": "empirical attack on this split/seed"
+      },
+      "latent_noise_audit": {
+        "membership_inference_acc": 0.43308823529411766,
+        "latent_distinguishability_acc": 0.43308823529411766,
+        "avg_latent_displacement": 1.7919925451278687,
+        "attacker_advantage": 0.0,
+        "note": "real-vs-own-noised-latent probe; NOT a membership-inference attack"
+      },
+      "attribute_leakage_after_noise": {
+        "probe_accuracy_after_noise": 0.6955882352941176,
+        "majority_class_baseline": 0.6838235294117647,
+        "leakage_above_baseline": 0.0117647058823529
+      },
+      "latent_noise_params": {
+        "target_sigma": 0.16,
+        "k": 15
+      }
+    }
+  },
+  "validity": {
+    "schema": {
+      "missing_columns": [],
+      "extra_columns": [],
+      "dtype_mismatch": {},
+      "column_order_matches": true,
+      "consistent": true
+    },
+    "missingness": {
+      "real_rate": {},
+      "synth_rate": {},
+      "max_abs_rate_difference": 0.0,
+      "nan_in_label_or_sensitive": 0
+    },
+    "categories": {
+      "n_invalid_values_by_column": {},
+      "valid": true
+    },
+    "domain": {
+      "violations": {},
+      "ranges_are": "fit-time training min/max unless DatasetSpec.domain_constraints given",
+      "ok": true
+    },
+    "valid_row_fraction": 1.0
+  },
+  "metrics": {
+    "mean_ks": 0.07314285714285715,
+    "max_ks": 0.14400000000000002,
+    "mean_tvd": 0.05086666666666666,
+    "correlation_difference": 0.08970138800746963,
+    "cramers_v_difference": 0.07715598669734285,
+    "missingness_pattern_tvd": 0.0,
+    "valid_row_fraction": 1.0,
+    "sensitive_consistency": 0.741,
+    "synthetic_duplicate_rate": 0.0,
+    "tstr_score": 0.72,
+    "tstr_f1_macro": 0.5780590717299579,
+    "tstr_roc_auc": 0.7563095238095238,
+    "tstr_drop": 0.03500000000000003,
+    "demographic_parity_diff": 0.010285179990649818,
+    "equal_opportunity_diff": 0.029999999999999916,
+    "equalized_odds_diff": 0.029999999999999916,
+    "average_odds_diff": 0.01978468899521524,
+    "disparate_impact_ratio": 0.9884057971014493,
+    "equalized_odds_ratio": 0.9684210526315791,
+    "ftu": null,
+    "label_parity_diff": 0.009763356562137004,
+    "sensitive_ber": 0.22586382113821135,
+    "mia_auc": 0.51415,
+    "mia_advantage": 0.028299999999999992,
+    "mia_auc_deviation": 0.014149999999999996,
+    "mia_auc_group_gap": 0.022803526968698695,
+    "aia_member_gap": -0.016176470588235237,
+    "dcr_ratio_vs_holdout": 1.0989145042663404,
+    "exact_row_match_rate": 0.0
+  },
+  "reference": {
+    "tstr_score": 0.755,
+    "tstr_f1_macro": 0.6617773943054357,
+    "tstr_roc_auc": 0.7808333333333334,
+    "demographic_parity_diff": 0.09700794763908371,
+    "equal_opportunity_diff": 0.05500000000000005,
+    "equalized_odds_diff": 0.1124401913875599,
+    "disparate_impact_ratio": 0.8865500273373428,
+    "equalized_odds_ratio": 0.829090909090909,
+    "average_odds_diff": 0.08372009569377997,
+    "label_parity_diff": 0.07947639083683966,
+    "sensitive_ber": 0.0
+  },
+  "confidence_intervals": {
+    "tstr": {
+      "method": "percentile bootstrap over 200 held-out rows, 200 resamples, level 0.95",
+      "captures": "test-set sampling noise only (generator and classifier are not retrained)",
+      "accuracy": [
+        0.6498750000000001,
+        0.785
+      ],
+      "f1_macro": [
+        0.5046115643139389,
+        0.6562821061643835
+      ],
+      "demographic_parity_diff": [
+        0.003132396411764807,
+        0.10341250390723769
+      ],
+      "equal_opportunity_diff": [
+        0.002601756527177263,
+        0.11110381729920572
+      ],
+      "equalized_odds_diff": [
+        0.014887979932745014,
+        0.26681451612903234
+      ]
+    },
+    "trtr": {
+      "method": "percentile bootstrap over 200 held-out rows, 200 resamples, level 0.95",
+      "captures": "test-set sampling noise only (generator and classifier are not retrained)",
+      "accuracy": [
+        0.689875,
+        0.82
+      ],
+      "f1_macro": [
+        0.5812032342323667,
+        0.7298326312228787
+      ],
+      "demographic_parity_diff": [
+        0.008748995428200356,
+        0.22406084179073726
+      ],
+      "equal_opportunity_diff": [
+        0.002759353741496593,
+        0.1744279678204163
+      ],
+      "equalized_odds_diff": [
+        0.022750369633552956,
+        0.3895075958311253
+      ]
+    },
+    "mia_auc": {
+      "interval": [
+        0.45985312500000003,
+        0.5696000000000001
+      ],
+      "method": "bootstrap over members/non-members, 95%"
+    },
+    "aia_member_gap": {
+      "interval": [
+        -0.06502941176470584,
+        0.045919117647058846
+      ],
+      "method": "bootstrap, 95%"
+    }
+  },
+  "unavailable": {
+    "ftu": "needs the sensitive attribute as a model input: EvaluationConfig(utility_includes_sensitive=True)"
+  },
+  "thresholds": {
+    "max_mean_ks": 0.1,
+    "max_tstr_drop": 0.1,
+    "max_demographic_parity_diff": 0.15,
+    "max_mia_auc": 0.6
+  },
+  "acceptance": [
+    {
+      "constraint": "max_mean_ks",
+      "metric": "mean_ks",
+      "op": "max",
+      "threshold": 0.1,
+      "value": 0.07314285714285715,
+      "margin": 0.026857142857142857,
+      "status": "PASS",
+      "reason": null
+    },
+    {
+      "constraint": "max_tstr_drop",
+      "metric": "tstr_drop",
+      "op": "max",
+      "threshold": 0.1,
+      "value": 0.03500000000000003,
+      "margin": 0.06499999999999997,
+      "status": "PASS",
+      "reason": null
+    },
+    {
+      "constraint": "max_demographic_parity_diff",
+      "metric": "demographic_parity_diff",
+      "op": "max",
+      "threshold": 0.15,
+      "value": 0.010285179990649818,
+      "margin": 0.13971482000935018,
+      "status": "PASS",
+      "reason": null
+    },
+    {
+      "constraint": "max_mia_auc",
+      "metric": "mia_auc",
+      "op": "max",
+      "threshold": 0.6,
+      "value": 0.51415,
+      "margin": 0.08584999999999998,
+      "status": "PASS",
+      "reason": null
+    }
+  ],
+  "acceptance_overall": "PASS",
+  "legacy_metrics": null,
+  "robustness": null,
+  "warnings": [
+    "MIA AUC CI includes 0.5: the attack is not distinguishable from chance on this split (absence of evidence of leakage, not evidence of privacy)",
+    "copula target drawn from a gradient-boosting model of target | features fit on the training rows (chained step): that model is not covered by the latent noise"
+  ],
+  "figures": {
+    "distributions": "visualizations/distributions.png",
+    "correlations": "visualizations/correlations.png",
+    "group_fairness": "visualizations/group_fairness.png",
+    "membership_roc": "visualizations/membership_roc.png",
+    "noise_tradeoff": "visualizations/noise_tradeoff.png",
+    "tradeoff_curves": "visualizations/tradeoff_curves.png"
+  },
+  "noise_tradeoff": {
+    "rows": [
+      {
+        "target_sigma": 0.0,
+        "mia_auc": 0.62095,
+        "mia_auc_group_gap": 0.04266918178820067,
+        "dcr_ratio_vs_holdout": 0.9735120621646937,
+        "tstr_score": 0.72,
+        "demographic_parity_diff": 0.028050490883590462,
+        "equalized_odds_diff": 0.04499999999999993,
+        "mean_ks": 0.06185714285714288,
+        "mean_tvd": 0.0586
+      },
+      {
+        "target_sigma": 0.05,
+        "mia_auc": 0.616225,
+        "mia_auc_group_gap": 0.06379747110690714,
+        "dcr_ratio_vs_holdout": 0.9825572738251289,
+        "tstr_score": 0.68,
+        "demographic_parity_diff": 0.01589527816736791,
+        "equalized_odds_diff": 0.028708133971291905,
+        "mean_ks": 0.06042857142857144,
+        "mean_tvd": 0.05666666666666668
+      },
+      {
+        "target_sigma": 0.1,
+        "mia_auc": 0.5511999999999999,
+        "mia_auc_group_gap": 0.0048580985826166545,
+        "dcr_ratio_vs_holdout": 1.036821758586083,
+        "tstr_score": 0.705,
+        "demographic_parity_diff": 0.07643758765778408,
+        "equalized_odds_diff": 0.16507177033492826,
+        "mean_ks": 0.06442857142857143,
+        "mean_tvd": 0.05006666666666667
+      },
+      {
+        "target_sigma": 0.16,
+        "mia_auc": 0.5273,
+        "mia_auc_group_gap": 0.017361949182947867,
+        "dcr_ratio_vs_holdout": 1.094624105413569,
+        "tstr_score": 0.73,
+        "demographic_parity_diff": 0.02103786816269293,
+        "equalized_odds_diff": 0.015000000000000013,
+        "mean_ks": 0.06914285714285714,
+        "mean_tvd": 0.05620000000000001
+      },
+      {
+        "target_sigma": 0.25,
+        "mia_auc": 0.5285,
+        "mia_auc_group_gap": 0.017090142100742667,
+        "dcr_ratio_vs_holdout": 1.1859811776023637,
+        "tstr_score": 0.695,
+        "demographic_parity_diff": 0.042776998597475524,
+        "equalized_odds_diff": 0.06459330143540676,
+        "mean_ks": 0.08957142857142855,
+        "mean_tvd": 0.08946666666666665
+      },
+      {
+        "target_sigma": 0.5,
+        "mia_auc": 0.49897500000000006,
+        "mia_auc_group_gap": 0.0006450888084340578,
+        "dcr_ratio_vs_holdout": 1.4009755878787669,
+        "tstr_score": 0.775,
+        "demographic_parity_diff": 0.008648901355773675,
+        "equalized_odds_diff": 0.05023923444976075,
+        "mean_ks": 0.1955714285714286,
+        "mean_tvd": 0.21893333333333337
+      },
+      {
+        "target_sigma": 1.0,
+        "mia_auc": 0.49229999999999996,
+        "mia_auc_group_gap": 0.041909027981632985,
+        "dcr_ratio_vs_holdout": 1.6770575824069982,
+        "tstr_score": 0.68,
+        "demographic_parity_diff": 0.0892940626460963,
+        "equalized_odds_diff": 0.17464114832535887,
+        "mean_ks": 0.315,
+        "mean_tvd": 0.3680666666666666
+      }
+    ],
+    "reference": {
+      "tstr_score": 0.755,
+      "demographic_parity_diff": 0.09700794763908371,
+      "equalized_odds_diff": 0.1124401913875599
+    },
+    "current_target_sigma": 0.16,
+    "k": 15,
+    "metrics": {
+      "privacy": [
+        "mia_auc",
+        "mia_auc_group_gap",
+        "dcr_ratio_vs_holdout"
+      ],
+      "utility": [
+        "tstr_score"
+      ],
+      "fairness": [
+        "demographic_parity_diff",
+        "equalized_odds_diff"
+      ],
+      "fidelity": [
+        "mean_ks",
+        "mean_tvd"
+      ]
+    },
+    "note": "Each level re-noises the fitted model's latent bank (no retraining) and is evaluated on the same held-out rows with the same seed, without bootstrap intervals."
+  },
+  "explanations": null,
+  "comparison": [
+    {
+      "family": "fidelity",
+      "metric": "mean_ks",
+      "label": "Mean KS",
+      "original_reference": null,
+      "synthetic": 0.07314285714285715,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "<= 0.1",
+      "status": "PASS",
+      "unavailable_reason": null,
+      "reference_semantics": "mean KS between the real TRAIN split and the real HELD-OUT split (sampling noise floor)"
+    },
+    {
+      "family": "fidelity",
+      "metric": "max_ks",
+      "label": "Max KS",
+      "original_reference": null,
+      "synthetic": 0.14400000000000002,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "same statistic, real train vs real held-out"
+    },
+    {
+      "family": "fidelity",
+      "metric": "mean_tvd",
+      "label": "Mean TVD",
+      "original_reference": null,
+      "synthetic": 0.05086666666666666,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "real train vs real held-out"
+    },
+    {
+      "family": "fidelity",
+      "metric": "correlation_difference",
+      "label": "Correlation difference",
+      "original_reference": null,
+      "synthetic": 0.08970138800746963,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "real train vs real held-out"
+    },
+    {
+      "family": "fidelity",
+      "metric": "cramers_v_difference",
+      "label": "Cramer's V difference",
+      "original_reference": null,
+      "synthetic": 0.07715598669734285,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "real train vs real held-out"
+    },
+    {
+      "family": "fidelity",
+      "metric": "missingness_pattern_tvd",
+      "label": "Missingness-pattern TVD",
+      "original_reference": null,
+      "synthetic": 0.0,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "real train vs real held-out"
+    },
+    {
+      "family": "fidelity",
+      "metric": "valid_row_fraction",
+      "label": "Valid-row fraction",
+      "original_reference": null,
+      "synthetic": 1.0,
+      "difference": null,
+      "direction": "higher_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "fidelity",
+      "metric": "sensitive_consistency",
+      "label": "Sensitive-attribute consistency",
+      "original_reference": null,
+      "synthetic": 0.741,
+      "difference": null,
+      "direction": "closer_to_target_is_better",
+      "target": "close to the reference",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "same model scored on real held-out rows"
+    },
+    {
+      "family": "fidelity",
+      "metric": "synthetic_duplicate_rate",
+      "label": "Synthetic duplicate-row rate",
+      "original_reference": null,
+      "synthetic": 0.0,
+      "difference": null,
+      "direction": "closer_to_target_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "duplicate-row rate of the real training data"
+    },
+    {
+      "family": "utility",
+      "metric": "tstr_score",
+      "label": "TSTR accuracy",
+      "original_reference": 0.755,
+      "synthetic": 0.72,
+      "difference": -0.03500000000000003,
+      "direction": "higher_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR accuracy (train: real train)"
+    },
+    {
+      "family": "utility",
+      "metric": "tstr_f1_macro",
+      "label": "TSTR macro-F1",
+      "original_reference": 0.6617773943054357,
+      "synthetic": 0.5780590717299579,
+      "difference": -0.08371832257547784,
+      "direction": "higher_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR macro-F1"
+    },
+    {
+      "family": "utility",
+      "metric": "tstr_roc_auc",
+      "label": "TSTR ROC-AUC",
+      "original_reference": 0.7808333333333334,
+      "synthetic": 0.7563095238095238,
+      "difference": -0.024523809523809614,
+      "direction": "higher_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR ROC-AUC"
+    },
+    {
+      "family": "utility",
+      "metric": "tstr_drop",
+      "label": "TRTR - TSTR accuracy",
+      "original_reference": null,
+      "synthetic": 0.03500000000000003,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "<= 0.1",
+      "status": "PASS",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "fairness",
+      "metric": "demographic_parity_diff",
+      "label": "Demographic-parity gap",
+      "original_reference": 0.09700794763908371,
+      "synthetic": 0.010285179990649818,
+      "difference": -0.0867227676484339,
+      "direction": "lower_is_better",
+      "target": "<= 0.15",
+      "status": "PASS",
+      "unavailable_reason": null,
+      "reference_semantics": "same gap for the TRTR classifier (the 'original' gap)"
+    },
+    {
+      "family": "fairness",
+      "metric": "equal_opportunity_diff",
+      "label": "Equal-opportunity gap",
+      "original_reference": 0.05500000000000005,
+      "synthetic": 0.029999999999999916,
+      "difference": -0.025000000000000133,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "equalized_odds_diff",
+      "label": "Equalized-odds gap",
+      "original_reference": 0.1124401913875599,
+      "synthetic": 0.029999999999999916,
+      "difference": -0.08244019138755998,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "average_odds_diff",
+      "label": "Average-odds difference |AOD|",
+      "original_reference": 0.08372009569377997,
+      "synthetic": 0.01978468899521524,
+      "difference": -0.06393540669856473,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "disparate_impact_ratio",
+      "label": "Disparate-impact ratio",
+      "original_reference": 0.8865500273373428,
+      "synthetic": 0.9884057971014493,
+      "difference": 0.10185576976410649,
+      "direction": "closer_to_target_is_better",
+      "target": "1",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "equalized_odds_ratio",
+      "label": "Equalized-odds ratio",
+      "original_reference": 0.829090909090909,
+      "synthetic": 0.9684210526315791,
+      "difference": 0.13933014354067008,
+      "direction": "closer_to_target_is_better",
+      "target": "1",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "ftu",
+      "label": "FTU (counterfactual flip)",
+      "original_reference": null,
+      "synthetic": null,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": "needs the sensitive attribute as a model input: EvaluationConfig(utility_includes_sensitive=True)",
+      "reference_semantics": "TRTR classifier"
+    },
+    {
+      "family": "fairness",
+      "metric": "label_parity_diff",
+      "label": "Label parity gap (data-level)",
+      "original_reference": 0.07947639083683966,
+      "synthetic": 0.009763356562137004,
+      "difference": -0.06971303427470266,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "same on the real held-out table"
+    },
+    {
+      "family": "fairness",
+      "metric": "sensitive_ber",
+      "label": "Sensitive-attribute BER (data-level)",
+      "original_reference": 0.0,
+      "synthetic": 0.22586382113821135,
+      "difference": 0.22586382113821135,
+      "direction": "higher_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "same on the real held-out table"
+    },
+    {
+      "family": "privacy",
+      "metric": "exact_row_match_rate",
+      "label": "Exact row-match rate",
+      "original_reference": null,
+      "synthetic": 0.0,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": "fraction of real HELD-OUT rows identical to a training row (natural duplicates)"
+    },
+    {
+      "family": "privacy",
+      "metric": "mia_auc",
+      "label": "MIA AUC",
+      "original_reference": null,
+      "synthetic": 0.51415,
+      "difference": null,
+      "direction": "closer_to_target_is_better",
+      "target": "<= 0.6",
+      "status": "PASS",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "privacy",
+      "metric": "mia_advantage",
+      "label": "MIA advantage",
+      "original_reference": null,
+      "synthetic": 0.028299999999999992,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "privacy",
+      "metric": "mia_auc_deviation",
+      "label": "|MIA AUC - 0.5|",
+      "original_reference": null,
+      "synthetic": 0.014149999999999996,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "privacy",
+      "metric": "mia_auc_group_gap",
+      "label": "MIA AUC gap between groups",
+      "original_reference": null,
+      "synthetic": 0.022803526968698695,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "0 (equal privacy risk across groups)",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "privacy",
+      "metric": "aia_member_gap",
+      "label": "Attribute-inference member gap",
+      "original_reference": null,
+      "synthetic": -0.016176470588235237,
+      "difference": null,
+      "direction": "lower_is_better",
+      "target": "-",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    },
+    {
+      "family": "privacy",
+      "metric": "dcr_ratio_vs_holdout",
+      "label": "DCR ratio (synthetic / held-out)",
+      "original_reference": null,
+      "synthetic": 1.0989145042663404,
+      "difference": null,
+      "direction": "higher_is_better",
+      "target": "~1 or above",
+      "status": "no threshold",
+      "unavailable_reason": null,
+      "reference_semantics": null
+    }
+  ],
+  "metric_definitions": {
+    "aia_member_gap": {
+      "family": "privacy",
+      "label": "Attribute-inference member gap",
+      "direction": "lower_is_better",
+      "range": "[-1,1]",
+      "definition": "Accuracy (attacker trained on SYNTHETIC data predicting the sensitive attribute) on members minus on non-members.",
+      "samples": "members vs non-members",
+      "reference": null
+    },
+    "average_odds_diff": {
+      "family": "fairness",
+      "label": "Average-odds difference |AOD|",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "|0.5*((FPR_g - FPR_ref) + (TPR_g - TPR_ref))| for the worst non-reference group (AIF360 convention; signed values in fairness.signed).",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier"
+    },
+    "correlation_difference": {
+      "family": "fidelity",
+      "label": "Correlation difference",
+      "direction": "lower_is_better",
+      "range": "[0,2]",
+      "definition": "Mean absolute difference of the upper-triangle Pearson correlation matrices of the numeric columns.",
+      "samples": "synthetic vs held-out real",
+      "reference": "real train vs real held-out"
+    },
+    "cramers_v_difference": {
+      "family": "fidelity",
+      "label": "Cramer's V difference",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Mean absolute difference of pairwise bias-corrected Cramer's V between categorical columns.",
+      "samples": "synthetic vs held-out real",
+      "reference": "real train vs real held-out"
+    },
+    "dcr_ratio_vs_holdout": {
+      "family": "privacy",
+      "label": "DCR ratio (synthetic / held-out)",
+      "direction": "higher_is_better",
+      "range": ">=0",
+      "definition": "Median distance synthetic->train divided by median distance held-out real->train. Values < 1: synthetic rows sit closer to training rows than unseen real rows do.",
+      "samples": "synthetic vs held-out, both to train",
+      "reference": null,
+      "target": "~1 or above"
+    },
+    "demographic_parity_diff": {
+      "family": "fairness",
+      "label": "Demographic-parity gap",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max - min over sensitive groups of the rate of positive predictions (one-vs-rest for the positive label); groups below the size threshold are excluded.",
+      "samples": "predictions of the TSTR classifier on held-out real data",
+      "reference": "same gap for the TRTR classifier (the 'original' gap)"
+    },
+    "disparate_impact_ratio": {
+      "family": "fairness",
+      "label": "Disparate-impact ratio",
+      "direction": "closer_to_target_is_better",
+      "range": "[0,1]",
+      "definition": "min / max selection rate over eligible groups (1 = parity; the 'four-fifths rule' flags < 0.8).",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier",
+      "target": "1"
+    },
+    "equal_opportunity_diff": {
+      "family": "fairness",
+      "label": "Equal-opportunity gap",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max - min over groups of the true-positive rate.",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier"
+    },
+    "equalized_odds_diff": {
+      "family": "fairness",
+      "label": "Equalized-odds gap",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max(TPR gap, FPR gap) over groups.",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier"
+    },
+    "equalized_odds_ratio": {
+      "family": "fairness",
+      "label": "Equalized-odds ratio",
+      "direction": "closer_to_target_is_better",
+      "range": "[0,1]",
+      "definition": "min(TPR ratio, FPR ratio), each min/max over eligible groups (fairlearn equalized_odds_ratio).",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier",
+      "target": "1"
+    },
+    "exact_row_match_rate": {
+      "family": "privacy",
+      "label": "Exact row-match rate",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Fraction of synthetic rows identical to a real TRAINING row (floats rounded to 6 decimals).",
+      "samples": "synthetic vs real train",
+      "reference": "fraction of real HELD-OUT rows identical to a training row (natural duplicates)"
+    },
+    "ftu": {
+      "family": "fairness",
+      "label": "FTU (counterfactual flip)",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "mean over held-out rows of the change in predicted positive probability when only the sensitive input is switched between groups (DECAF's FTU). Only defined when the model sees the sensitive attribute (utility_includes_sensitive=True).",
+      "samples": "TSTR classifier on held-out real data",
+      "reference": "TRTR classifier"
+    },
+    "label_parity_diff": {
+      "family": "fairness",
+      "label": "Label parity gap (data-level)",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max - min over groups of P(label = positive | group) computed directly on the table, no classifier (TabFairGAN-style discrimination score, absolute).",
+      "samples": "synthetic table",
+      "reference": "same on the real held-out table"
+    },
+    "max_ks": {
+      "family": "fidelity",
+      "label": "Max KS",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Largest per-column KS statistic.",
+      "samples": "synthetic vs held-out real",
+      "reference": "same statistic, real train vs real held-out"
+    },
+    "mean_ks": {
+      "family": "fidelity",
+      "label": "Mean KS",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Mean over numeric columns of the two-sample Kolmogorov-Smirnov statistic.",
+      "samples": "synthetic sample vs HELD-OUT real sample (NaNs dropped per column)",
+      "reference": "mean KS between the real TRAIN split and the real HELD-OUT split (sampling noise floor)"
+    },
+    "mean_tvd": {
+      "family": "fidelity",
+      "label": "Mean TVD",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Mean over categorical columns (incl. label and sensitive attribute) of the total variation distance between category frequency vectors.",
+      "samples": "synthetic vs held-out real",
+      "reference": "real train vs real held-out"
+    },
+    "mia_advantage": {
+      "family": "privacy",
+      "label": "MIA advantage",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max(0, 2*AUC - 1) of the attack above.",
+      "samples": "as MIA AUC",
+      "reference": null
+    },
+    "mia_auc": {
+      "family": "privacy",
+      "label": "MIA AUC",
+      "direction": "closer_to_target_is_better",
+      "range": "[0,1]",
+      "definition": "AUC of a distance-to-closest-synthetic-record membership attack. Members = real rows the generator was fit on; non-members = held-out real rows. 0.5 = chance.",
+      "samples": "members (train) vs non-members (held-out), scored against the synthetic set",
+      "reference": null,
+      "target": "0.5 (chance); a low value is NOT proof of privacy"
+    },
+    "mia_auc_deviation": {
+      "family": "privacy",
+      "label": "|MIA AUC - 0.5|",
+      "direction": "lower_is_better",
+      "range": "[0,0.5]",
+      "definition": "Distance of the attack AUC from chance (two-sided).",
+      "samples": "as MIA AUC",
+      "reference": null
+    },
+    "mia_auc_group_gap": {
+      "family": "privacy",
+      "label": "MIA AUC gap between groups",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "max - min over sensitive groups of the membership-attack AUC computed within each group (members of g vs non-members of g); per-group AUCs and CIs in privacy.empirical.membership_inference_by_group.",
+      "samples": "members vs non-members, by group",
+      "reference": null,
+      "target": "0 (equal privacy risk across groups)"
+    },
+    "missingness_pattern_tvd": {
+      "family": "fidelity",
+      "label": "Missingness-pattern TVD",
+      "direction": "lower_is_better",
+      "range": "[0,1]",
+      "definition": "Total variation distance between the distributions of row-level missing-value patterns (which columns are NaN together).",
+      "samples": "synthetic vs held-out real",
+      "reference": "real train vs real held-out"
+    },
+    "sensitive_ber": {
+      "family": "fairness",
+      "label": "Sensitive-attribute BER (data-level)",
+      "direction": "higher_is_better",
+      "range": "[0, 1-1/k]",
+      "definition": "balanced error rate of a random forest predicting the sensitive attribute from all other columns, 3-fold CV within the table (task-agnostic independence, as in FLIP); 0.5 for two groups = unpredictable.",
+      "samples": "synthetic table",
+      "reference": "same on the real held-out table"
+    },
+    "sensitive_consistency": {
+      "family": "fidelity",
+      "label": "Sensitive-attribute consistency",
+      "direction": "closer_to_target_is_better",
+      "range": "[0,1]",
+      "definition": "accuracy, on synthetic rows, of a random forest trained on REAL training rows to predict the sensitive attribute from the other columns; low values mean proxies contradict the sensitive value.",
+      "samples": "model fit on real train; scored on synthetic rows",
+      "reference": "same model scored on real held-out rows",
+      "target": "close to the reference"
+    },
+    "synthetic_duplicate_rate": {
+      "family": "fidelity",
+      "label": "Synthetic duplicate-row rate",
+      "direction": "closer_to_target_is_better",
+      "range": "[0,1]",
+      "definition": "Fraction of synthetic rows that duplicate an earlier synthetic row.",
+      "samples": "synthetic only",
+      "reference": "duplicate-row rate of the real training data"
+    },
+    "tstr_drop": {
+      "family": "utility",
+      "label": "TRTR - TSTR accuracy",
+      "direction": "lower_is_better",
+      "range": "[-1,1]",
+      "definition": "Accuracy lost by training on synthetic instead of real data.",
+      "samples": "both evaluated on the same held-out real data",
+      "reference": null
+    },
+    "tstr_f1_macro": {
+      "family": "utility",
+      "label": "TSTR macro-F1",
+      "direction": "higher_is_better",
+      "range": "[0,1]",
+      "definition": "Macro-averaged F1 of the TSTR classifier on held-out real data.",
+      "samples": "train: synthetic; test: held-out real",
+      "reference": "TRTR macro-F1"
+    },
+    "tstr_roc_auc": {
+      "family": "utility",
+      "label": "TSTR ROC-AUC",
+      "direction": "higher_is_better",
+      "range": "[0,1]",
+      "definition": "ROC-AUC of the TSTR classifier on held-out real data (undefined if the held-out set lacks a class).",
+      "samples": "train: synthetic; test: held-out real",
+      "reference": "TRTR ROC-AUC"
+    },
+    "tstr_score": {
+      "family": "utility",
+      "label": "TSTR accuracy",
+      "direction": "higher_is_better",
+      "range": "[0,1]",
+      "definition": "Accuracy on held-out real data of a classifier trained on synthetic data (same classifier, hyper-parameters and encoding as TRTR).",
+      "samples": "train: synthetic; test: held-out real",
+      "reference": "TRTR accuracy (train: real train)"
+    },
+    "valid_row_fraction": {
+      "family": "fidelity",
+      "label": "Valid-row fraction",
+      "direction": "higher_is_better",
+      "range": "[0,1]",
+      "definition": "Fraction of synthetic rows with no category outside the fit-time domain and no numeric value outside the fit-time range / declared constraints.",
+      "samples": "synthetic only (checked against the training-fit schema)",
+      "reference": null
+    }
+  },
+  "reference_details": {},
+  "schema_version": "1.0",
+  "report_type": "single_evaluation"
+}

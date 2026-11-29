@@ -1,0 +1,123 @@
+{
+  "version": "0.6.0",
+  "spec": {
+    "name": "cirrhosis",
+    "label": "died",
+    "sensitive": "Sex",
+    "categorical": [],
+    "numerical": [],
+    "ordinal": {},
+    "ordinal_columns": [
+      "Stage"
+    ],
+    "structural_missing_groups": {},
+    "min_group_count": 5,
+    "positive_label": "yes",
+    "domain_constraints": {},
+    "label_is_dummy": false,
+    "sensitive_is_dummy": false
+  },
+  "tier": "Small",
+  "mode": "both",
+  "bank_saved": true,
+  "bank_privatized": true,
+  "bank_noise_params": {
+    "target_sigma": 0.16,
+    "k": 25
+  },
+  "fit_info": {
+    "holdout": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "strategy": "joint",
+      "reason": "joint stratification",
+      "n_train": 334,
+      "n_test": 84,
+      "expected_n_test": 84
+    },
+    "n_input": 418,
+    "n_used": 418,
+    "n_train": 283,
+    "n_validation": 51,
+    "n_holdout": 84,
+    "validation_source": "internal split of the training rows",
+    "backend": "copula",
+    "copula_target": {
+      "model": "gradient boosting classifier",
+      "classes": 2
+    },
+    "label_repair_positive": "yes",
+    "last_label_repair": {
+      "method": "proxy",
+      "strength": 1.0,
+      "flipped_share": 0.24850299401197604,
+      "predicted_group_counts": {
+        "female": 320,
+        "male": 14
+      }
+    }
+  },
+  "exclusions": {
+    "n_rows_in": 418,
+    "n_rows_used": 418,
+    "rows_dropped": {},
+    "columns_dropped": {},
+    "constant_columns": [],
+    "notes": []
+  },
+  "history": {
+    "fairness_active": true,
+    "fairness_weights_last": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "fairness_terms_computed": 2178,
+    "backend": "copula",
+    "copula_dim": 24,
+    "latent_dim": 24,
+    "factor_variance_explained": 1.0,
+    "copula_correlation_shrinkage": 0.08610173153602545,
+    "best_epoch": 60,
+    "fairness_weights_at_best": {
+      "adv": 1.0,
+      "mmd": 2.0,
+      "hsic": 1.0
+    },
+    "early_stopping_start_epoch": 60,
+    "epochs_run": 121,
+    "early_stopped_at": 120,
+    "best_val_loss": 0.18178439140319824,
+    "seconds": 3.8724780082702637,
+    "fairness_activity": {
+      "status": "full",
+      "share": 1.0,
+      "best_epoch": 60,
+      "weights_at_best": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      },
+      "full_weights": {
+        "adv": 1.0,
+        "mmd": 2.0,
+        "hsic": 1.0
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "joblib": "1.6.0",
+    "cuda_available": false,
+    "torch_deterministic_algorithms": false,
+    "device": "cpu"
+  }
+}
