@@ -11,7 +11,7 @@ python -m venv .venv
 source .venv/bin/activate                     # Windows: .venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu        # optional: small CPU-only PyTorch
-python -m pip install "fairprivsynth[plots] @ git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "fairprivsynth[plots] @ git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 python -c "import fairprivsynth; print(fairprivsynth.__version__)"
 ```
 
@@ -118,7 +118,7 @@ otherwise. `SynthConfig(device="cpu")` forces the CPU.
 ### 6. Install FairPrivSynth
 
 ```bash
-python -m pip install "git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 ```
 
 This downloads the library and its core dependencies (NumPy, pandas, scikit-learn, SciPy, PyTorch, joblib) into the
@@ -127,7 +127,7 @@ active environment. It takes one to a few minutes. The quotes are needed in some
 To include figures in reports (recommended), install with the `plots` extra instead:
 
 ```bash
-python -m pip install "fairprivsynth[plots] @ git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "fairprivsynth[plots] @ git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 ```
 
 ### 7. Verify the installation
@@ -154,7 +154,7 @@ combined: `fairprivsynth[plots,explain]`.
 | `dev` | `pytest`, `pytest-cov`, `ruff`, `build`, `twine`, `matplotlib`, `shap` | running tests, linting, building distributions |
 
 ```bash
-python -m pip install "fairprivsynth[datasets,plots,explain] @ git+https://github.com/tara05ma/FairPrivSynth.git"
+python -m pip install "fairprivsynth[datasets,plots,explain] @ git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"
 ```
 
 Without `plots`, reports are written without figures; without `explain`, the explanation section says that `shap`
@@ -172,7 +172,7 @@ releases before 0.6.0 declared Python 3.9 but were never tested on it.
 For changing the library or running its tests:
 
 ```bash
-git clone https://github.com/tara05ma/FairPrivSynth.git
+git clone https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git
 cd FairPrivSynth
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu   # optional, see step 5
 python -m pip install -e ".[dev]"        # -e: "editable", code changes take effect without reinstalling

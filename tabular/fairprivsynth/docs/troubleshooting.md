@@ -14,7 +14,7 @@ covers Python versions, Git, PyTorch downloads and PowerShell.
 
 **`import fairprivsynth` fails in Jupyter or my editor, but works in the terminal.** The notebook or editor uses a
 different Python. Select the interpreter of your virtual environment (VS Code: *Python: Select Interpreter*), or
-install the library from inside the notebook with `%pip install "git+https://github.com/tara05ma/FairPrivSynth.git"`.
+install the library from inside the notebook with `%pip install "git+https://github.com/Mahika-07/Multimodal-Synthetic-Data-Generation-.git"`.
 
 ### Preparing data
 
